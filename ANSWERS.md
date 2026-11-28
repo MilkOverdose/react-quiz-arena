@@ -21,7 +21,7 @@ P10: B, because Header was moved outside SettingsContext.Provider, so useContext
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: The page went blank with a "Too many re-renders" error because `onClick={giveBonus()}` called the function during render instead of passing a reference (`onClick={giveBonus}`).
 Bug 2:
 Bug 3:
 Bug 4:

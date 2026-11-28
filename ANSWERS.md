@@ -21,8 +21,9 @@ P10: B, because Header was moved outside SettingsContext.Provider, so useContext
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1: The page went blank with a "Too many re-renders" error because `onClick={giveBonus()}` called the function during render instead of passing a reference (`onClick={giveBonus}`).
-Bug 2:
-Bug 3:
-Bug 4:
-Bug 5:
+Bug 1: The page went blank with a "Too many re-renders" error because onClick={giveBonus()} called the function during render instead of passing a reference (onClick={giveBonus}`).
+Bug 2: The input lost focus after each letter because NameField was defined inside PlayerCard and remounted on every render, so I moved the input directly into PlayerCard's JSX.
+Bug 3: Clicking Bonus only added 1 XP because setXp(xp + 1) batched the same old xp value five times, which I fixed using setXp((prev) => prev + 1).
+Bug 4: Badges appeared late because badges.push(...) mutated state directly without triggering a re-render, so I replaced it with a new array using setBadges([...badges, 'Badge ' + (badges.length + 1)])
+Bug 5:  lone 0 appeared below the buttons because 0 && ... renders 0 in React, which I fixed by changing the condition to {badges.length > 0 && (.
+

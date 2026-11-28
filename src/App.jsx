@@ -26,7 +26,7 @@ function App() {
     async function load() {
       try {
         const res = await fetch('/questions.json')
-        if (!res.ok) throw new Error('HTTP ' + Sres.status)
+        if (!res.ok) throw new Error('HTTP ' + res.status)
         const data = await res.json()
         if (!ignore) dispatch({ type: 'loaded', questions: data })
       } catch (err) {
@@ -46,14 +46,14 @@ function App() {
       <div className="min-h-screen bg-stone-100 text-stone-800">
         <main className="mx-auto max-w-xl px-6 py-10">
           <Header />
-          <PlayerCard /> 
+          <PlayerCard />
           {status === 'loading' && <Message text="Loading questions..." />}
           {status === 'error' && (
             <Message text="Could not load the questions." />
           )}
           {status === 'ready' && (
             <StartScreen
-              count={questions.length}
+              questions={questions}
               scores={scores}
               dispatch={dispatch}
             />

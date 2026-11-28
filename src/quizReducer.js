@@ -1,5 +1,3 @@
-
-
 export const initialState = {
     questions: [],
     status: 'loading', // loading, error, ready, active, finished
@@ -18,11 +16,12 @@ export function quizReducer(state, action) {
         case 'start':
             return {
                 ...state,
+                questions: action.questions,
                 status: 'active',
                 index: 0,
                 answer: null,
                 points: 0,
-                secondsLeft: state.questions.length * action.secondsPerQuestion,
+                secondsLeft: action.questions.length * action.secondsPerQuestion,
             }
         case 'answer': {
             const question = state.questions[state.index]
